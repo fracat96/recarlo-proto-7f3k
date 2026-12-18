@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="pictogram">
+<g id="drawing">
+<path id="line" d="M44 11C51 16 58 18.5 66 18.5V43C66 58.5 57 69 44 76C31 69 22 58.5 22 43V18.5C30 18.5 37 16 44 11Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_2" d="M40.25 27.5H47.75L51.5 31.28L44 41L36.5 31.28L40.25 27.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_3" d="M36.5 31.28H51.5M40.25 27.5L41.6 31.28L44 41L46.4 31.28L47.75 27.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_4" d="M55 52C55 58.0751 50.0751 63 44 63C37.9249 63 33 58.0751 33 52C33 45.9249 37.9249 41 44 41C50.0751 41 55 45.9249 55 52Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<g id="drawing_2">
+<path id="accent" d="M78 10.6V21.4M72.6 16H83.4M76.11 14.11L79.89 17.89M79.89 14.11L76.11 17.89" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+</g>
+<g id="drawing_3">
+<path id="accent_2" d="M12 62.9V69.1M8.9 66H15.1M10.91 64.92L13.09 67.08M13.09 64.92L10.91 67.08" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+</g>
+<path id="accent_3" d="M14.2 22C14.2 22.6627 13.6627 23.2 13 23.2C12.3373 23.2 11.8 22.6627 11.8 22C11.8 21.3373 12.3373 20.8 13 20.8C13.6627 20.8 14.2 21.3373 14.2 22Z" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+<path id="line_5" d="M76 70.55C76.3038 70.55 76.55 70.3038 76.55 70C76.55 69.6962 76.3038 69.45 76 69.45C75.6962 69.45 75.45 69.6962 75.45 70C75.45 70.3038 75.6962 70.55 76 70.55Z" fill="black"/>
+</g>
+</svg>

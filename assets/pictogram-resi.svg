@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="pictogram">
+<g id="drawing">
+<path id="line" d="M28 38H60C60.8284 38 61.5 38.6716 61.5 39.5V43.5C61.5 44.3284 60.8284 45 60 45H28C27.1716 45 26.5 44.3284 26.5 43.5V39.5C26.5 38.6716 27.1716 38 28 38Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_2" d="M29 45V63.5C29 63.8978 29.158 64.2794 29.4393 64.5607C29.7206 64.842 30.1022 65 30.5 65H57.5C57.8978 65 58.2794 64.842 58.5607 64.5607C58.842 64.2794 59 63.8978 59 63.5V45" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_3" d="M41.5 38V65M46.5 38V65" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_4" d="M44 38C40.76 32 35.09 31.7 36.3 35.9C37.12 37.7 40.76 38 44 38ZM44 38C47.24 32 52.91 31.7 51.7 35.9C50.88 37.7 47.24 38 44 38Z" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_5" d="M61.21 25.43C66.1615 28.8975 69.95 33.7799 72.079 39.4375C74.2081 45.095 74.5783 51.2638 73.1413 57.1354C71.7043 63.007 68.527 68.3075 64.0258 72.3424C59.5246 76.3772 53.9095 78.9582 47.9163 79.7471C41.9231 80.5359 35.8314 79.4959 30.4394 76.7632C25.0475 74.0305 20.6068 69.7327 17.6994 64.4329C14.7919 59.1332 13.5533 53.0787 14.1458 47.0629C14.7384 41.0471 17.1344 35.3507 21.02 30.72" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="line_6" d="M21.02 35.72V30.72L16.09 31.58" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<g id="drawing_2">
+<path id="accent" d="M72 8.6V19.4M66.6 14H77.4M70.11 12.11L73.89 15.89M73.89 12.11L70.11 15.89" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+</g>
+<g id="drawing_3">
+<path id="accent_2" d="M82 26.9V33.1M78.9 30H85.1M80.92 28.91L83.08 31.09M83.08 28.91L80.92 31.09" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+</g>
+<path id="accent_3" d="M11.2 78C11.2 78.6627 10.6627 79.2 10 79.2C9.33726 79.2 8.8 78.6627 8.8 78C8.8 77.3373 9.33726 76.8 10 76.8C10.6627 76.8 11.2 77.3373 11.2 78Z" stroke-linecap="round" stroke-linejoin="round" stroke="#23447C"/>
+<path id="line_7" d="M80 82.55C80.3038 82.55 80.55 82.3038 80.55 82C80.55 81.6962 80.3038 81.45 80 81.45C79.6962 81.45 79.45 81.6962 79.45 82C79.45 82.3038 79.6962 82.55 80 82.55Z" fill="black"/>
+</g>
+</svg>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recarlo · Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=29">
+<!-- la pagina resta nascosta finché gli script non hanno preparato le entrate: niente lampo di contenuto -->
+<script>document.documentElement.classList.add('is-booting');</script>
+</head>
+<body>
+
+<!-- Cornice del prototipo: il design a 1440 vive dentro, in scala, e scorre -->
+<main class="stage">
+  <!-- Tab del prototipo: fuori dal frame, non fanno parte del design -->
+  <nav class="proto-tabs" aria-label="Pagine del prototipo">
+    <a class="proto-tab is-current" href="index.html" aria-current="page">Homepage</a>
+    <a class="proto-tab" href="pdp.html">PDP</a>
+  </nav>
+  <div class="viewport" id="viewport">
+    <div class="screen" id="screen">
+      <div class="page" data-name="HP - 1440">
+
+        <!-- header: due livelli sovrapposti (transparent / filled, come le varianti del DS) -->
+        <header class="header" id="header">
+          <div class="header-layer is-transparent">
+            <div class="header-left">
+              <span class="icon-24" data-menu-open role="button" tabindex="0" aria-label="Apri il menu"><img src="assets/menu.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/search.svg" alt=""></span>
+            </div>
+            <div class="header-center"><img class="header-logo" src="assets/logo-header.svg" alt="Recarlo"></div>
+            <div class="header-right">
+              <span class="icon-24"><img src="assets/wishlist.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/account.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/bag.svg" alt=""></span>
+            </div>
+          </div>
+          <div class="header-layer is-filled">
+            <div class="header-left">
+              <span class="icon-24" data-menu-open role="button" tabindex="0" aria-label="Apri il menu"><img src="assets/menu-brand.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/search-brand.svg" alt=""></span>
+            </div>
+            <div class="header-center"><img class="header-logo" src="assets/logo-header-brand.svg" alt="Recarlo"></div>
+            <div class="header-right">
+              <span class="icon-24"><img src="assets/wishlist-brand.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/account-brand.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/bag-brand.svg" alt=""></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- hero-banner -->
+        <section class="hero-banner">
+          <div class="hero-media"><video src="assets/hero.mp4" poster="assets/hero.png" autoplay muted loop playsinline preload="auto"></video></div>
+          <div class="scroll-indicator">
+            <span class="dot-white"><i></i></span>
+            <span class="dot-white"><i></i></span>
+            <span class="dot-white"><i></i></span>
+          </div>
+          <!-- video-control: varianti DS state=playing (icona pause) / state=paused (icona play) -->
+          <button class="video-control" id="video-control" type="button" aria-label="Metti in pausa il video" aria-pressed="false">
+            <span class="icon-24">
+              <img class="icon-pause" src="assets/pause.svg" alt="">
+              <img class="icon-play" src="assets/play.svg" alt="">
+            </span>
+          </button>
+        </section>
+
+        <!-- loop-carousel -->
+        <section class="loop-carousel">
+          <div class="title-container"><p class="heading-lg">Le nostre collezioni</p></div>
+          <div class="loop-body">
+            <div class="loop-stage" id="loop-stage">
+            <div class="loop-track" id="loop-track">
+              <article class="carousel-card">
+                <div class="card-frame">
+                <div class="card-media"><img src="assets/card-side.png" alt=""></div>
+                <div class="text-container">
+                  <div class="card-titles">
+                    <p class="caption">COLLEZIONE</p>
+                    <p class="heading-lg">Duo</p>
+                  </div>
+                  <p class="text-link light">SCOPRI</p>
+                </div>
+                </div>
+              </article>
+              <article class="carousel-card is-active">
+                <div class="card-frame">
+                <div class="card-media"><img src="assets/card-center.png" alt=""></div>
+                <div class="text-container">
+                  <div class="card-titles">
+                    <p class="caption">COLLEZIONE</p>
+                    <p class="heading-lg">Contrariè</p>
+                  </div>
+                  <p class="text-link light">SCOPRI</p>
+                </div>
+                </div>
+              </article>
+              <article class="carousel-card">
+                <div class="card-frame">
+                <div class="card-media"><img src="assets/card-more.png" alt=""></div>
+                <div class="text-container">
+                  <div class="card-titles">
+                    <p class="caption">COLLEZIONE</p>
+                    <p class="heading-lg">More</p>
+                  </div>
+                  <p class="text-link light">SCOPRI</p>
+                </div>
+                </div>
+              </article>
+            </div>
+            </div>
+            <div class="dots-row inset">
+              <div class="dots" id="loop-dots">
+                <span class="dot"><i></i></span>
+                <span class="dot selected"><i></i></span>
+                <span class="dot"><i></i></span>
+              </div>
+              <div class="arrow-container">
+                <button class="icon-24 arrow prev" id="loop-prev" type="button" aria-label="Collezione precedente"><img src="assets/arrow-next.svg" alt=""></button>
+                <button class="icon-24 arrow" id="loop-next" type="button" aria-label="Collezione successiva"><img src="assets/arrow-next.svg" alt=""></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- editorial-banner -->
+        <section class="editorial-banner">
+          <div class="editorial-media">
+            <img src="assets/editorial.png" alt="">
+            <div class="editorial-gradient"></div>
+          </div>
+          <div class="editorial-content">
+            <div class="editorial-stack">
+              <div class="editorial-texts">
+                <p class="heading-lg">L'eccezione fatta gioiello</p>
+                <p class="body-lg editorial-body">Pezzi unici e su misura, per le occasioni che meritano l'irripetibile.</p>
+              </div>
+              <p class="text-link light">ALTA GIOIELLERIA</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- related-carousel -->
+        <section class="related-carousel">
+          <div class="related-media"><img src="assets/related-hero.png" alt=""></div>
+          <div class="related-container">
+            <div class="text-column">
+              <div class="text-column-inner">
+                <div class="text-column-texts">
+                  <div class="heading-lg"><p>Innamorati</p><p>con Recarlo</p></div>
+                  <p class="body-lg secondary">Il momento del sì merita un diamante scelto per durare. Solitari e anelli in oro e diamanti naturali certificati, incastonati a mano.</p>
+                </div>
+                <p class="text-link base h24">SCEGLIERE IL DIAMANTE</p>
+              </div>
+            </div>
+            <div class="carousel-container">
+              <div class="card-container">
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-1.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Anelli</p>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-2.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Orecchini</p>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-2.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Orecchini</p>
+                  </div>
+                </article>
+              </div>
+              <div class="dots-row inset-right">
+                <div class="dots">
+                  <span class="dot selected"><i></i></span>
+                  <span class="dot"><i></i></span>
+                  <span class="dot"><i></i></span>
+                </div>
+                <div class="arrow-container">
+                  <span class="icon-24 arrow prev"><img src="assets/arrow-prev.svg" alt=""></span>
+                  <span class="icon-24 arrow"><img src="assets/arrow-next.svg" alt=""></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- store-banner -->
+        <section class="store-banner">
+          <div class="store-media"><img src="assets/store.png" alt=""></div>
+          <div class="store-content">
+            <div class="store-texts">
+              <div class="heading-md"><p>Vieni a scoprire</p><p>i nostri negozi</p></div>
+              <p class="body-lg secondary">Scopri l'eleganza Recarlo nelle nostre boutique, in Italia e nel mondo.</p>
+            </div>
+            <p class="text-link base h24">SCOPRI</p>
+          </div>
+        </section>
+
+        <!-- footer -->
+        <footer class="footer">
+          <div class="newsletter-band">
+            <div class="nl-text">
+              <p class="heading-md">Resta in contatto con la maison.</p>
+              <p class="body-md secondary">Ricevi in anteprima novità, collezioni ed eventi Recarlo.</p>
+            </div>
+            <div class="nl-form">
+              <div class="input-row">
+                <div class="editorial-mail"><div class="mail-content"><p>Mail input</p></div></div>
+                <div class="button-primary"><p>ISCRIVITI</p></div>
+              </div>
+              <div class="checkbox">
+                <img src="assets/checkbox.svg" alt="">
+                <p class="body-md">Ho letto e accetto l'informativa sulla privacy</p>
+              </div>
+            </div>
+          </div>
+          <div class="links-row">
+            <div class="col-logo">
+              <div class="footer-logo"><img src="assets/logo-footer.svg" alt="Recarlo"></div>
+              <p class="text-link base small">PAESE/LINGUA: ITALIA (IT)</p>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">SERVIZI CLIENTI</p>
+              <div class="list-page-link">
+                <p>Exclusive care</p><p>Supporto / Reclami</p><p>Tempi di spedizione</p><p>Resi e rimborsi</p>
+              </div>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">L'AZIENDA</p>
+              <div class="list-page-link">
+                <p>Lavora con noi</p><p>Bilancio sostenibilità</p><p>Codice etico</p><p>Politica Anticorruzione</p>
+              </div>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">SOCIAL</p>
+              <div class="list-page-link">
+                <p>Facebook</p><p>Instagram</p><p>Youtube</p><p>Linkedin</p>
+              </div>
+            </div>
+          </div>
+          <div class="copyright">
+            <p class="label-sm secondary">© 2026 Recarlo S.p.A. · P.IVA 01544640061</p>
+            <div class="copyright-links">
+              <p>Privacy policy</p><p>Cookie policy</p><p>Risoluzione controversie</p><p>Condizioni di vendita</p>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- menu: pannello a livelli sopra la pagina (frame "VERSIONE 1"), fuori dallo scroll -->
+    <div class="menu-root" id="menu-root" inert>
+      <div class="menu-scrim" id="menu-scrim"></div>
+      <aside class="menu-panel" id="menu-panel" aria-label="Menu">
+        <div class="menu-top-bar">
+          <button class="menu-icon menu-back" id="menu-back" type="button" aria-label="Indietro"><img src="assets/menu-back.svg" alt=""></button>
+          <div class="menu-titles" id="menu-titles"></div>
+          <button class="menu-icon" id="menu-close" type="button" aria-label="Chiudi il menu"><img src="assets/menu-close.svg" alt=""></button>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-views" id="menu-views"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="motion.js?v=30"></script>
+<script src="viewport.js?v=29"></script>
+<script src="header.js?v=29"></script>
+<script src="carousel.js?v=29"></script>
+<script src="links.js?v=29"></script>
+<script src="video.js?v=29"></script>
+<script src="reveal.js?v=31"></script>
+<script src="menu.js?v=29"></script>
+<script>document.documentElement.classList.remove('is-booting');</script>
+</body>
+</html>

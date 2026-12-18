@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recarlo · Prototipo · PDP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&family=Marcellus&family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=29">
+<!-- la pagina resta nascosta finché gli script non hanno preparato le entrate: niente lampo di contenuto -->
+<script>document.documentElement.classList.add('is-booting');</script>
+</head>
+<body>
+
+<!-- Cornice del prototipo: il design a 1440 vive dentro, in scala, e scorre -->
+<main class="stage">
+  <!-- Tab del prototipo: fuori dal frame, non fanno parte del design -->
+  <nav class="proto-tabs" aria-label="Pagine del prototipo">
+    <a class="proto-tab" href="index.html">Homepage</a>
+    <a class="proto-tab is-current" href="pdp.html" aria-current="page">PDP</a>
+  </nav>
+  <div class="viewport" id="viewport">
+    <div class="screen" id="screen">
+      <div class="page" data-name="PDP - 1440+">
+
+        <!-- header: variante filled del DS, sempre piena su questa pagina -->
+        <header class="header filled is-solid" id="header">
+          <div class="header-layer is-filled">
+            <div class="header-left">
+              <span class="icon-24" data-menu-open role="button" tabindex="0" aria-label="Apri il menu"><img src="assets/menu-black.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/search-black.svg" alt=""></span>
+            </div>
+            <div class="header-center"><img class="header-logo" src="assets/logo-header-brand.svg" alt="Recarlo"></div>
+            <div class="header-right">
+              <span class="icon-24"><img src="assets/wishlist-black.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/account-black.svg" alt=""></span>
+              <span class="icon-24"><img src="assets/bag-black.svg" alt=""></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- pdp-hero -->
+        <section class="pdp-hero">
+          <div class="pdp-product-section">
+            <div class="breadcrumb">
+              <p class="breadcrumb-link h22">Home</p>
+              <span class="breadcrumb-dot"><i></i></span>
+              <p class="breadcrumb-link">Anelli</p>
+              <span class="breadcrumb-dot"><i></i></span>
+              <p class="breadcrumb-link is-disabled">Anello</p>
+            </div>
+            <div class="pdp-image"><img src="assets/pdp-product.png" alt=""></div>
+            <div class="dots-row">
+              <div class="dots">
+                <span class="dot selected"><i></i></span>
+                <span class="dot"><i></i></span>
+              </div>
+              <div class="arrow-container">
+                <span class="icon-24 arrow prev"><img src="assets/arrow-prev.svg" alt=""></span>
+                <span class="icon-24 arrow"><img src="assets/arrow-next.svg" alt=""></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdp-action-section">
+            <div class="pdp-description">
+              <p class="pdp-caption">collection</p>
+              <div class="pdp-text-container">
+                <div class="pdp-title-description">
+                  <div class="pdp-title-row">
+                    <p class="heading-lg">Anello</p>
+                    <span class="icon-24"><img src="assets/pdp-wishlist.svg" alt=""></span>
+                  </div>
+                  <p class="pdp-desc">Anello contrarié flessibile, oro giallo 18 kt, 1 diamante naturale taglio brillante forma a cuore e pavé diamanti naturali forma rotonda.</p>
+                  <p class="caption secondary pdp-ref">Rif. R67CP033/G067</p>
+                </div>
+                <div class="pdp-price-row">
+                  <div class="pdp-price">
+                    <div class="pdp-price-main">
+                      <p class="body-md">A partire da</p>
+                      <p class="pdp-price-value">5.150,00 €</p>
+                    </div>
+                    <p class="body-md secondary">IVA inclusa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdp-button-container">
+              <div class="pdp-color-selector">
+                <div class="pdp-color-header body-md">
+                  <p class="secondary">Colore:</p>
+                  <p id="pdp-color-name">Oro giallo</p>
+                </div>
+                <div class="pdp-color-options" id="pdp-colors">
+                  <button class="swatch is-selected" type="button" aria-label="Oro giallo" aria-pressed="true" data-name="Oro giallo"><img src="assets/swatch-oro-giallo.svg" alt=""></button>
+                  <button class="swatch" type="button" aria-label="Oro bianco" aria-pressed="false" data-name="Oro bianco"><img src="assets/swatch-oro-bianco.svg" alt=""></button>
+                  <button class="swatch" type="button" aria-label="Oro rosa" aria-pressed="false" data-name="Oro rosa"><img src="assets/swatch-oro-rosa.svg" alt=""></button>
+                  <button class="swatch" type="button" aria-label="Argento" aria-pressed="false" data-name="Argento"><img src="assets/swatch-argento.svg" alt=""></button>
+                </div>
+              </div>
+              <div class="pdp-divider"></div>
+              <div class="pdp-select">
+                  <div class="pdp-select-field">
+                    <p>Seleziona la taglia</p>
+                    <span class="icon-24"><img src="assets/chevron-down.svg" alt=""></span>
+                  </div>
+                  <div class="pdp-select-field">
+                    <p>Seleziona la caratura</p>
+                    <span class="icon-24"><img src="assets/chevron-down.svg" alt=""></span>
+                  </div>
+                <div class="pdp-link-container">
+                  <p class="text-link base no-caps">Guida alle taglie</p>
+                  <p class="text-link base no-caps">Guida alla caratura</p>
+                </div>
+              </div>
+              <div class="pdp-divider"></div>
+              <div class="pdp-text-area">
+                <label class="pdp-text-area-label" for="pdp-dedica">Scrivi una dedica da incidere</label>
+                <textarea class="pdp-field" id="pdp-dedica" maxlength="150" placeholder="Scrivi qui il tuo messaggio"></textarea>
+                <div class="pdp-informative-text"><p id="pdp-dedica-count">0/150</p></div>
+              </div>
+              <div class="pdp-divider"></div>
+              <div class="pdp-button-group">
+                <div class="button-primary"><p>AGGIUNGI ALLA SHOPPING BAG</p></div>
+                <div class="button-secondary"><p>TROVA Negozio</p></div>
+              </div>
+              <div class="pdp-delivery-info">
+                <span class="icon-24"><img src="assets/truck.svg" alt=""></span>
+                <p class="body-md secondary">Consegna in 7 giorni</p>
+              </div>
+            </div>
+
+            <div class="pdp-divider light"></div>
+            <div class="pdp-info-links">
+              <p class="text-link base no-caps">Dettagli prodotto &amp; certificato</p>
+              <p class="text-link base no-caps">Exclusive care</p>
+              <p class="text-link base no-caps">Spedizione gratuita</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- related-carousel -->
+        <section class="related-carousel is-pdp">
+          <div class="related-media"><img src="assets/card-center.png" alt=""></div>
+          <div class="related-container">
+            <div class="text-column">
+              <div class="text-column-inner">
+                <div class="text-column-texts">
+                  <p class="heading-lg">Contrariè</p>
+                  <p class="body-lg secondary">Il momento del sì merita un diamante scelto per durare. Solitari e anelli in oro e diamanti naturali certificati, incastonati a mano.</p>
+                </div>
+                <p class="text-link base h24">Scopri collezione</p>
+              </div>
+            </div>
+            <div class="carousel-container">
+              <div class="card-container">
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-1.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Orecchini</p>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-1.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Orecchini</p>
+                  </div>
+                </article>
+                <article class="product-card">
+                  <div class="product-media"><img src="assets/product-1.png" alt=""></div>
+                  <div class="product-info">
+                    <p class="caption brand">CONTRARIÉ</p>
+                    <p class="heading-sm">Orecchini</p>
+                  </div>
+                </article>
+              </div>
+              <div class="dots-row inset-right">
+                <div class="dots">
+                  <span class="dot selected"><i></i></span>
+                  <span class="dot"><i></i></span>
+                  <span class="dot"><i></i></span>
+                </div>
+                <div class="arrow-container">
+                  <span class="icon-24 arrow prev"><img src="assets/arrow-prev.svg" alt=""></span>
+                  <span class="icon-24 arrow"><img src="assets/arrow-next.svg" alt=""></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- editorial-banner -->
+        <section class="editorial-banner is-pdp">
+          <div class="editorial-media">
+            <img src="assets/pdp-editorial.png" alt="">
+            <div class="editorial-gradient"></div>
+          </div>
+          <div class="editorial-content">
+            <div class="editorial-stack">
+              <div class="editorial-texts">
+                <p class="heading-lg">L'arte della manifattura</p>
+                <p class="body-lg editorial-body">Ogni creazione nasce dalle mani dei nostri maestri orafi: disegno, incastonatura e finitura, interamente Made in Valenza.</p>
+              </div>
+              <p class="text-link light">SCOPRI</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- pdp-band -->
+        <section class="pdp-band">
+          <div class="pdp-band-header">
+            <p class="heading-lg">Al tuo fianco, anche dopo l’acquisto</p>
+            <p class="body-lg secondary">Dalla consegna alla cura del gioiello: i servizi che accompagnano ogni scelta Recarlo.</p>
+          </div>
+          <div class="pdp-band-services">
+            <div class="pdp-band-item">
+              <div class="pictogram"><img src="assets/pictogram-exclusive-care.svg" alt=""></div>
+              <div class="band-text">
+                <p class="band-title">Exclusive Care</p>
+                <p class="body-md secondary">Proteggiamo il tuo acquisto, anche dopo la consegna.</p>
+              </div>
+              <p class="text-link base small">Scopri di più</p>
+            </div>
+            <div class="pdp-band-item">
+              <div class="pictogram"><img src="assets/pictogram-resi.svg" alt=""></div>
+              <div class="band-text">
+                <p class="band-title">Resi &amp; rimborsi</p>
+                <p class="body-md secondary">Come rendere un prodotto, passo dopo passo.</p>
+              </div>
+              <p class="text-link base small">Scopri di più</p>
+              <div class="band-divider"></div>
+            </div>
+            <div class="pdp-band-item">
+              <div class="pictogram"><img src="assets/pictogram-pagamento-sicuro.svg" alt=""></div>
+              <div class="band-text">
+                <p class="band-title">Pagamento sicuro</p>
+                <p class="body-md secondary">Scegli il metodo che preferisci, con transazioni protette.</p>
+              </div>
+              <p class="text-link base small">Scopri di più</p>
+              <div class="band-divider"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- footer -->
+        <footer class="footer">
+          <div class="newsletter-band">
+            <div class="nl-text">
+              <p class="heading-md">Resta in contatto con la maison.</p>
+              <p class="body-md secondary">Ricevi in anteprima novità, collezioni ed eventi Recarlo.</p>
+            </div>
+            <div class="nl-form">
+              <div class="input-row">
+                <div class="editorial-mail"><div class="mail-content"><p>Mail input</p></div></div>
+                <div class="button-primary"><p>ISCRIVITI</p></div>
+              </div>
+              <div class="checkbox">
+                <img src="assets/checkbox.svg" alt="">
+                <p class="body-md">Ho letto e accetto l'informativa sulla privacy</p>
+              </div>
+            </div>
+          </div>
+          <div class="links-row">
+            <div class="col-logo">
+              <div class="footer-logo"><img src="assets/logo-footer.svg" alt="Recarlo"></div>
+              <p class="text-link base small">PAESE/LINGUA: ITALIA (IT)</p>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">SERVIZI CLIENTI</p>
+              <div class="list-page-link">
+                <p>Exclusive care</p><p>Supporto / Reclami</p><p>Tempi di spedizione</p><p>Resi e rimborsi</p>
+              </div>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">L'AZIENDA</p>
+              <div class="list-page-link">
+                <p>Lavora con noi</p><p>Bilancio sostenibilità</p><p>Codice etico</p><p>Politica Anticorruzione</p>
+              </div>
+            </div>
+            <div class="footer-content">
+              <p class="footer-title">SOCIAL</p>
+              <div class="list-page-link">
+                <p>Facebook</p><p>Instagram</p><p>Youtube</p><p>Linkedin</p>
+              </div>
+            </div>
+          </div>
+          <div class="copyright">
+            <p class="label-sm secondary">© 2026 Recarlo S.p.A. · P.IVA 01544640061</p>
+            <div class="copyright-links">
+              <p>Privacy policy</p><p>Cookie policy</p><p>Risoluzione controversie</p><p>Condizioni di vendita</p>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- menu: pannello a livelli sopra la pagina (frame "VERSIONE 1"), fuori dallo scroll -->
+    <div class="menu-root" id="menu-root" inert>
+      <div class="menu-scrim" id="menu-scrim"></div>
+      <aside class="menu-panel" id="menu-panel" aria-label="Menu">
+        <div class="menu-top-bar">
+          <button class="menu-icon menu-back" id="menu-back" type="button" aria-label="Indietro"><img src="assets/menu-back.svg" alt=""></button>
+          <div class="menu-titles" id="menu-titles"></div>
+          <button class="menu-icon" id="menu-close" type="button" aria-label="Chiudi il menu"><img src="assets/menu-close.svg" alt=""></button>
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-views" id="menu-views"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="motion.js?v=30"></script>
+<script src="viewport.js?v=29"></script>
+<script src="header.js?v=29"></script>
+<script src="links.js?v=29"></script>
+<script src="reveal.js?v=31"></script>
+<script src="menu.js?v=29"></script>
+<script src="pdp.js?v=29"></script>
+<script>document.documentElement.classList.remove('is-booting');</script>
+</body>
+</html>
