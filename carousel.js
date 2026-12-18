@@ -10,7 +10,18 @@
   function M() { return window.protoMotion || { time: 1, amp: 1, ease: {} }; } // parametri del prototipo
   var SLOT = 1112;      // passo tra i centri di due card vicine
   var ACTIVE_LEFT = 164; // posto della card attiva: la sua cornice (1116) parte a 162, come nel design
+  var THRESHOLD = 120;  // px di design oltre i quali il trascinamento cambia card
   var stage = document.getElementById('loop-stage');
+  // Su telefono le card sono tutte uguali e larghe quanto lo schermo meno i margini (16 + 16),
+  // con 16 di distanza: il passo e il posto della card attiva dipendono dalla larghezza.
+  var mobile = window.matchMedia('(max-width: 767px)');
+  function measure() {
+    if (mobile.matches) {
+      var w = stage.clientWidth;
+      SLOT = w - 16; ACTIVE_LEFT = 16; THRESHOLD = Math.min(120, SLOT * 0.2);
+    } else { SLOT = 1112; ACTIVE_LEFT = 164; THRESHOLD = 120; }
+  }
+  measure();
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var real = Array.prototype.slice.call(track.children);
   var count = real.length;
@@ -90,10 +101,15 @@
   });
 
   center(false);
+  // cambio di larghezza (rotazione, finestra): si ricalcolano le misure e la fila torna al suo posto, senza animazione
+  window.addEventListener('resize', function () {
+    if (animating || drag) return;
+    measure();
+    center(false);
+  });
 
   // Drag: la fila segue il puntatore; al rilascio va alla card vicina se il gesto
   // supera la soglia o è abbastanza veloce, altrimenti torna al suo posto.
-  var THRESHOLD = 120;  // px di design
   var FLICK = 0.45;     // px di design per ms
   var drag = null;
   var moveQueued = false;

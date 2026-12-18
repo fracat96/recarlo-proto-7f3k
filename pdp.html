@@ -2,13 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Recarlo · Prototipo · PDP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&family=Marcellus&family=Poppins&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=33">
 <!-- la pagina resta nascosta finché gli script non hanno preparato le entrate: niente lampo di contenuto -->
 <script>document.documentElement.classList.add('is-booting');</script>
 </head>
@@ -44,7 +44,11 @@
         <!-- pdp-hero -->
         <section class="pdp-hero">
           <div class="pdp-product-section">
-            <div class="breadcrumb">
+            <div class="breadcrumb is-mobile">
+              <span class="breadcrumb-back"><img src="assets/breadcrumb-back.svg" alt=""></span>
+              <p class="breadcrumb-link h22">Contrariè</p>
+            </div>
+            <div class="breadcrumb is-desktop">
               <p class="breadcrumb-link h22">Home</p>
               <span class="breadcrumb-dot"><i></i></span>
               <p class="breadcrumb-link">Anelli</p>
@@ -316,13 +320,14 @@
   </div>
 </main>
 
-<script src="motion.js?v=30"></script>
-<script src="viewport.js?v=29"></script>
-<script src="header.js?v=29"></script>
-<script src="links.js?v=29"></script>
-<script src="reveal.js?v=32"></script>
-<script src="menu.js?v=29"></script>
-<script src="pdp.js?v=29"></script>
+<script src="motion.js?v=33"></script>
+<script src="viewport.js?v=33"></script>
+<script src="header.js?v=33"></script>
+<script src="links.js?v=33"></script>
+<script src="products.js?v=33"></script>
+<script src="reveal.js?v=33"></script>
+<script src="menu.js?v=33"></script>
+<script src="pdp.js?v=33"></script>
 <script>document.documentElement.classList.remove('is-booting');</script>
 </body>
 </html>

@@ -81,9 +81,29 @@
   replay.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
   replay.addEventListener('click', function () {
     window.dispatchEvent(new Event('protoreplay'));
-    var icon = replay.firstChild;
+    var icon = replay.querySelector('svg');
     if (icon.animate) icon.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 700, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
   });
+  var replayLabel = document.createElement('span');
+  replayLabel.className = 'proto-replay-label';
+  replayLabel.textContent = 'Riavvia le animazioni';
+  replay.insertBefore(replayLabel, replay.firstChild);
   box.appendChild(replay);
+
+  // Su telefono i parametri stanno in un pannello che si apre dalla barra
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'proto-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.innerHTML = '<span>Animazioni</span><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
+  function setOpen(on) {
+    box.classList.toggle('is-open', on);
+    toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () { setOpen(!box.classList.contains('is-open')); });
+  document.addEventListener('pointerdown', function (e) {
+    if (box.classList.contains('is-open') && !bar.contains(e.target)) setOpen(false);
+  });
+  bar.appendChild(toggle);
   bar.appendChild(box);
 })();

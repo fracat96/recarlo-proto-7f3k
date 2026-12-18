@@ -48,30 +48,45 @@
         followers.push(el);
       });
       anchor.__revealWith = followers;
-      anchor.__watch = sentinel(anchor);
+      anchor.__stage = true;
       items.push(anchor);
     });
   }
 
-  // I testi delle card stanno dentro una cornice ritagliata. Da nascosti partono più in basso
-  // e, con l'ampiezza al massimo, finiscono fuori dal ritaglio: lì l'observer non li vedrebbe
-  // mai entrare. Si osserva quindi un segnaposto invisibile con lo stesso ingombro e lo stesso
-  // spostamento, appoggiato sul palco del carosello (non ritagliato, e fermo quando le card scorrono).
-  function sentinel(el) {
-    var stage = document.getElementById('loop-stage');
-    if (!stage) return null;
-    var k = stage.getBoundingClientRect().width / stage.offsetWidth || 1; // scala del frame
-    var a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
+  // Segnaposto. Un testo nascosto parte più in basso del suo posto: se sta dentro un contenitore
+  // che ritaglia (la cornice delle card, un banner) può finire tutto fuori dal ritaglio, e lì
+  // l'observer non lo vedrebbe mai entrare. Per questo non si osserva il testo ma un segnaposto
+  // invisibile, con lo stesso ingombro e lo stesso spostamento, appoggiato dove niente lo ritaglia:
+  // sulla pagina, oppure sul palco del carosello per le card (che scorrono sotto di lui).
+  var sentinels = [];
+  function sentinel(el, host, shift) {
+    if (!host) return null;
     var s = document.createElement('span');
     s.setAttribute('aria-hidden', 'true');
-    s.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;' +
-      'left:' + (a.left - b.left) / k + 'px;top:' + (a.top - b.top) / k + 'px;' +
-      'width:' + a.width / k + 'px;height:' + a.height / k + 'px;' +
-      'transform:translateY(calc(32px * var(--m-amp)))';
+    s.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;transform:translateY(calc(' + shift + 'px * var(--m-amp)))';
     s.__for = el;
-    stage.appendChild(s);
+    host.appendChild(s);
+    // ricalca il testo a riposo (senza lo spostamento della comparsa)
+    s.__place = function () {
+      var k = host.getBoundingClientRect().width / host.offsetWidth || 1; // scala del frame
+      var a = el.getBoundingClientRect(), b = host.getBoundingClientRect();
+      var m = getComputedStyle(el).transform;
+      var dy = m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0;
+      var w = a.width / k, left = (a.left - b.left) / k;
+      // un testo fuori schermo di lato (card di una fila che scorre) conta per la sua altezza:
+      // il segnaposto resta dentro la pagina, così il testo compare con il resto della fila
+      left = Math.max(0, Math.min(left, host.offsetWidth - w));
+      s.style.left = left + 'px'; s.style.top = ((a.top - b.top) / k - dy) + 'px';
+      s.style.width = w + 'px'; s.style.height = a.height / k + 'px';
+    };
+    sentinels.push(s);
     return s;
   }
+  // i segnaposto seguono il layout: al caricamento (font e foto), e a ogni cambio di larghezza
+  function placeAll() { sentinels.forEach(function (s) { if (!s.__for.classList.contains('is-in')) s.__place(); }); }
+  window.addEventListener('resize', placeAll);
+  window.addEventListener('load', placeAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
 
   // Footer a blocchi: tre fasce (newsletter, colonne di link, copyright). Il fondo e il filo
   // di ogni fascia restano fermi; il contenuto di una fascia entra tutto insieme, quando
@@ -91,6 +106,12 @@
 
   items.forEach(function (el) { el.classList.add('reveal'); });
   softItems.forEach(function (el) { el.classList.add('reveal'); });
+
+  var pageEl = screen.querySelector('.page');
+  var stageEl = document.getElementById('loop-stage');
+  items.forEach(function (el) { el.__watch = sentinel(el, el.__stage ? stageEl : pageEl, 32); });
+  softItems.forEach(function (el) { el.__watch = sentinel(el, pageEl, 14); });
+  placeAll();
 
   function show(el, delay) {
     [el].concat(el.__revealWith || []).forEach(function (t) {
