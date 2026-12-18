@@ -48,8 +48,29 @@
         followers.push(el);
       });
       anchor.__revealWith = followers;
+      anchor.__watch = sentinel(anchor);
       items.push(anchor);
     });
+  }
+
+  // I testi delle card stanno dentro una cornice ritagliata. Da nascosti partono più in basso
+  // e, con l'ampiezza al massimo, finiscono fuori dal ritaglio: lì l'observer non li vedrebbe
+  // mai entrare. Si osserva quindi un segnaposto invisibile con lo stesso ingombro e lo stesso
+  // spostamento, appoggiato sul palco del carosello (non ritagliato, e fermo quando le card scorrono).
+  function sentinel(el) {
+    var stage = document.getElementById('loop-stage');
+    if (!stage) return null;
+    var k = stage.getBoundingClientRect().width / stage.offsetWidth || 1; // scala del frame
+    var a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    var s = document.createElement('span');
+    s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;' +
+      'left:' + (a.left - b.left) / k + 'px;top:' + (a.top - b.top) / k + 'px;' +
+      'width:' + a.width / k + 'px;height:' + a.height / k + 'px;' +
+      'transform:translateY(calc(32px * var(--m-amp)))';
+    s.__for = el;
+    stage.appendChild(s);
+    return s;
   }
 
   // Footer a blocchi: tre fasce (newsletter, colonne di link, copyright). Il fondo e il filo
@@ -87,7 +108,7 @@
       // già superato (pagina riaperta più in basso): si mostra subito
       var passed = entry.rootBounds && entry.boundingClientRect.bottom < entry.rootBounds.top;
       if (!entry.isIntersecting && !passed) return;
-      show(entry.target, passed ? 0 : batch++ * STAGGER * (window.protoMotion ? window.protoMotion.time : 1));
+      show(entry.target.__for || entry.target, passed ? 0 : batch++ * STAGGER * (window.protoMotion ? window.protoMotion.time : 1));
       io.unobserve(entry.target);
     });
    }, options);
@@ -103,8 +124,8 @@
   // anche su quello che è già in vista all'atterraggio.
   function start() {
     requestAnimationFrame(function () {
-      items.forEach(function (el) { ioText.observe(el); });
-      softItems.forEach(function (el) { ioSoft.observe(el); });
+      items.forEach(function (el) { ioText.observe(el.__watch || el); });
+      softItems.forEach(function (el) { ioSoft.observe(el.__watch || el); });
     });
   }
   if (document.readyState === 'complete') start();
@@ -120,7 +141,7 @@
     var top = screen.getBoundingClientRect().top;
     pending = pending.filter(function (el) {
       if (el.classList.contains('is-in')) return false;
-      if (el.getBoundingClientRect().bottom < top) { show(el, 0); el.__io.unobserve(el); return false; }
+      if (el.getBoundingClientRect().bottom < top) { show(el, 0); el.__io.unobserve(el.__watch || el); return false; }
       return true;
     });
     if (!pending.length) screen.removeEventListener('scroll', onScroll);
@@ -132,14 +153,14 @@
   window.addEventListener('protoreplay', function () {
     var all = items.concat(softItems);
     all.forEach(function (el) {
-      el.__io.unobserve(el);
+      el.__io.unobserve(el.__watch || el);
       [el].concat(el.__revealWith || []).forEach(function (t) { t.classList.remove('is-in'); t.style.transitionDelay = ''; });
     });
     pending = all;
     screen.addEventListener('scroll', onScroll, { passive: true });
     // due fotogrammi: prima si vede lo stato nascosto, poi parte l'entrata
     requestAnimationFrame(function () { requestAnimationFrame(function () {
-      all.forEach(function (el) { el.__io.observe(el); });
+      all.forEach(function (el) { el.__io.observe(el.__watch || el); });
     }); });
   });
 })();
