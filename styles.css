@@ -227,8 +227,11 @@ button.arrow { border: 0; padding: 0; margin: 0; background: none; cursor: point
 .carousel-container { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .card-container { display: flex; gap: var(--grid-gutter); align-items: flex-start; flex-shrink: 0; }
 .product-card { width: 432px; flex-shrink: 0; overflow: clip; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-.product-media { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; }
-.product-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.product-media { position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; overflow: hidden; }
+.product-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform calc(1100ms * var(--m-time)) var(--m-ease-out); }
+/* hover sulla card: la foto si avvicina piano dentro la sua cornice (zoom in), e torna indietro all'uscita */
+.product-card:hover .product-media img { transform: scale(calc(1 + 0.05 * var(--m-amp))); }
+@media (prefers-reduced-motion: reduce) { .product-media img { transition: none; } .product-card:hover .product-media img { transform: none; } }
 .product-info { width: 100%; overflow: clip; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .product-info p { width: 100%; }
 
